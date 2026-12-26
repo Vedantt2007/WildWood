@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#101b17" />
+    <meta name="description" content="WILDWOOD — a cinematic woodland exploration and survival game." />
+    <title>WILDWOOD — Into the Wild</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="loading"><div class="loader-mark">W</div><div class="loading-title">WILDWOOD</div><div class="loading-sub">Preparing the wilderness…</div></div>
+      <canvas id="game"></canvas>
+      <div id="vignette"></div>
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">W</span><div><b>WILDWOOD</b><small>THE UNTAMED NORTH</small></div></div>
+        <div class="world-chip"><span class="live-dot"></span><span id="region-name">CABIN VALLEY</span></div>
+        <button class="icon-btn" id="pause-btn" aria-label="Pause">Ⅱ</button>
+      </header>
+      <section class="hud-left">
+        <div class="quest-card"><div class="eyebrow">CURRENT JOURNAL <span>01 / 05</span></div><b id="quest-title">A place to begin</b><p id="quest-desc">Explore the cabin valley and find your first supplies.</p><div class="quest-progress"><i id="quest-progress"></i></div><small id="quest-count">0 / 3 DISCOVERIES</small></div>
+        <div class="vitals">
+          <div class="vital"><span>♥</span><div><small>HEALTH</small><div class="meter"><i id="health-bar"></i></div></div><b id="health-val">100</b></div>
+          <div class="vital"><span>ϟ</span><div><small>STAMINA</small><div class="meter"><i id="stamina-bar"></i></div></div><b id="stamina-val">100</b></div>
+          <div class="vital"><span>◒</span><div><small>HUNGER</small><div class="meter"><i id="hunger-bar"></i></div></div><b id="hunger-val">100</b></div>
+          <div class="vital"><span>◉</span><div><small>THIRST</small><div class="meter"><i id="thirst-bar"></i></div></div><b id="thirst-val">100</b></div>
+        </div>
+      </section>
+      <section class="hud-right">
+        <div class="compass"><span>N</span><div class="compass-line"></div><b id="heading">000°</b></div>
+        <div class="weather-card"><span id="weather-icon">☀</span><div><b id="weather-label">CLEAR SKIES</b><small id="clock-label">08:30 AM</small></div></div>
+        <div class="objective"><small>NEARBY</small><b id="nearby-label">The old cabin</b><span id="nearby-hint">Press E to interact</span></div>
+      </section>
+      <div class="bottom-center"><div class="interaction" id="interaction"><kbd>E</kbd><span id="interaction-label">INTERACT</span></div><div class="toast" id="toast"></div></div>
+      <nav class="bottom-nav">
+        <button data-panel="map"><span>⌖</span>MAP</button>
+        <button data-panel="inventory"><span>▤</span>BAG</button>
+        <button data-panel="journal"><span>☷</span>JOURNAL</button>
+        <button data-panel="settings"><span>⚙</span>SETTINGS</button>
+      </nav>
+      <div class="panel hidden" id="panel">
+        <div class="panel-head"><div><small>WILDWOOD FIELD GUIDE</small><h2 id="panel-title">Map</h2></div><button class="close-btn" id="panel-close">×</button></div>
+        <div id="panel-content"></div>
+      </div>
+      <div class="pause-screen hidden" id="pause-screen">
+        <div class="pause-box"><div class="eyebrow">THE WILDERNESS AWAITS</div><h1>Take a breath.</h1><p>Your journey is safely paused.</p><button class="primary-btn" id="resume-btn">RESUME EXPLORING</button><button class="secondary-btn" id="save-btn">SAVE JOURNEY</button><small id="save-status">Progress autosaves locally.</small></div>
+      </div>
+      <div class="mobile-controls" id="mobile-controls">
+        <div class="joystick" id="joystick"><div class="stick" id="stick"></div></div>
+        <div class="mobile-actions"><button id="mobile-jump">↑</button><button id="mobile-run">RUN</button><button id="mobile-use">USE</button></div>
+      </div>
+      <div class="help-tip" id="help-tip">WASD MOVE <i>·</i> SHIFT SPRINT <i>·</i> SPACE JUMP <i>·</i> E INTERACT <i>·</i> DRAG TO LOOK</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
